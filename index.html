@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UGOLEK — Профессиональный пирсинг • Калуга</title>
+  <meta name="description" content="Профессиональный пирсинг в Калуге. Даша — мастер с опытом более 6 лет. Имплантационные материалы, точная разметка, полный контроль заживления. Ул. Пролетарская, 53.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&amp;family=Inter:wght@300;400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap');
+
+    :root {
+      --bg: #050505;
+      --bg-elev: #0A0A0A;
+      --surface: #0F0F0F;
+      --surface-2: #161616;
+      --border: #222222;
+      --border-light: #2F2F2F;
+      --text: #F5F5F5;
+      --text-secondary: #A3A3A3;
+      --text-muted: #5F5F5F;
+      --accent: #D1D1D1;
+      --accent-subtle: #3A3A3A;
+    }
+
+    body {
+      font-family: 'Inter', system_ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    .heading-font {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-feature-settings: "tnum";
+    }
+
+    /* Beautiful font for metrics / stats - modern, elegant numerals */
+    .stat-number {
+      font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.045em;
+      font-feature-settings: "tnum" "ss01";
+    }
+
+    /* === COOL PREMIUM DARK EFFECTS === */
+
+    /* Uniform single background with consistent subtle grid across the entire page */
+    html {
+      background-color: #050505;
+      background-image: 
+        linear-gradient(rgba(255,255,255,0.012) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.012) 1px, transparent 1px);
+      background-size: 4px 4px;
+      background-attachment: fixed;
+    }
+
+    body {
+      background-color: transparent;
+    }
+
+    /* Dramatic hero image treatment */
+    .hero-studio {
+      filter: contrast(1.08) saturate(0.92) brightness(0.95);
+      transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    /* Enhanced gallery cards - cooler, more depth */
+    .work-card {
+      background: #080808;
+      border: 1px solid var(--border);
+      transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1),
+                  box-shadow 0.5s cubic-bezier(0.23, 1, 0.32, 1),
+                  border-color 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .work-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 60%, rgba(0,0,0,0.6) 100%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .work-card:hover {
+      transform: translateY(-8px) scale(1.01);
+      box-shadow: 0 40px 80px -20px rgb(0 0 0 / 0.6),
+                  0 0 0 1px var(--border-light);
+      border-color: var(--border-light);
+    }
+    .work-card:hover::after {
+      opacity: 1;
+    }
+    .work-card .work-img {
+      transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .work-card:hover .work-img {
+      transform: scale(1.08);
+    }
+
+    /* Cool service cards */
+    .service-card {
+      background: #080808;
+      border: 1px solid var(--border);
+      transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+      position: relative;
+    }
+    .service-card:hover {
+      border-color: var(--accent-subtle);
+      background: #0C0C0C;
+      transform: translateY(-4px);
+    }
+
+    /* Premium buttons with shine */
+    .premium-btn {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+      border: 1px solid var(--accent);
+      background: transparent;
+      color: var(--text);
+      letter-spacing: 2.5px;
+    }
+    .premium-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 40%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,0.25),
+        transparent
+      );
+      transition: left 0.6s;
+    }
+    .premium-btn:hover {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+      transform: translateY(-1px);
+    }
+    .premium-btn:hover::before {
+      left: 250%;
+    }
+
+    /* Process steps - more dramatic */
+    .process-step {
+      position: relative;
+      padding-left: 4rem;
+    }
+    .process-step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 1.35rem;
+      top: 3.2rem;
+      bottom: -1.5rem;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--border), transparent);
+    }
+    .process-number {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 2.75rem;
+      height: 2.75rem;
+      border: 1px solid var(--accent-subtle);
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      padding-bottom: 1px; /* optical correction for numbers */
+      color: var(--accent);
+      transition: all 0.3s ease;
+    }
+    .process-step:hover .process-number {
+      border-color: var(--accent);
+      background: rgba(209, 209, 209, 0.06);
+    }
+
+    /* Stronger section titles */
+    .section-title {
+      font-size: clamp(2.35rem, 5.8vw, 3.65rem);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+    }
+
+    /* Subtle scroll progress or just better dividers */
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--border), var(--border), transparent);
+    }
+
+    /* Lightbox improvements */
+    #lightbox img {
+      box-shadow: 0 30px 90px -10px rgb(0 0 0 / 0.8);
+    }
+
+    .section-title {
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+    }
+
+    .nav-link {
+      position: relative;
+      transition: color 0.2s ease;
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+    }
+    
+    .nav-link:hover {
+      color: var(--accent);
+    }
+
+    .service-card, .work-card {
+      transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1),
+                  border-color 0.3s ease,
+                  background-color 0.3s ease;
+      border: 1px solid var(--border);
+    }
+    
+    .service-card:hover, .work-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-light);
+      background-color: var(--surface-2);
+    }
+
+    .work-img {
+      transition: transform 0.65s cubic-bezier(0.23, 1, 0.32, 1),
+                  filter 0.4s ease;
+    }
+    
+    .work-card:hover .work-img {
+      transform: scale(1.025);
+      filter: brightness(0.92);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(44px);
+      transition: opacity 0.85s cubic-bezier(0.23, 1, 0.32, 1),
+                  transform 0.85s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .premium-btn {
+      transition: all 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+      border: 1px solid var(--accent);
+      background: transparent;
+      color: var(--text);
+      letter-spacing: 2px;
+      font-size: 12px;
+    }
+    
+    .premium-btn:hover {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .nav-scrolled {
+      background-color: rgba(9, 9, 9, 0.96);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+
+
+    /* .stat rule removed - metrics now use .stat-number with Space Grotesk */
+
+    .modal {
+      animation: modalEnter 0.35s cubic-bezier(0.23, 1, 0.32, 1) backwards;
+    }
+
+    @keyframes modalEnter {
+      from { opacity: 0; transform: translateY(16px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .elegant-input {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    
+    .elegant-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    /* === MOBILE ADAPTATIONS === */
+    @media (max-width: 640px) {
+      .section-title {
+        font-size: 1.85rem;
+        letter-spacing: -0.03em;
+      }
+      
+      .premium-btn {
+        font-size: 11px;
+        letter-spacing: 2px;
+      }
+
+      /* Better spacing and no overlap */
+      .max-w-7xl, .max-w-6xl, .max-w-5xl {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+      }
+
+      /* Hero adjustments already handled with responsive classes */
+
+      /* Cards and content breathing room */
+      .service-card, .work-card {
+        padding: 1.25rem;
+      }
+
+      /* Process on mobile - tighter but clean */
+      .process-step {
+        padding-left: 3.25rem;
+      }
+
+      .process-number {
+        width: 2.25rem;
+        height: 2.25rem;
+        font-size: 0.8rem;
+      }
+
+      /* Gallery: 1 column on phones for better readability and bigger images */
+      #gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .work-card {
+        border-radius: 1.25rem;
+      }
+
+      .work-card .work-img {
+        /* nicer proportions on phone */
+      }
+
+      /* Make cards look clean on mobile - no weird hover scaling on tap */
+      .work-card:hover {
+        transform: none !important;
+        box-shadow: 0 8px 25px -10px rgb(0 0 0 / 0.35);
+      }
+
+      .work-card::after {
+        opacity: 0.15; /* subtle permanent vignette instead of hover only */
+      }
+
+      .work-card:hover::after {
+        opacity: 0.25;
+      }
+
+      /* Modal full screen friendly on mobile */
+      .modal {
+        max-height: 92vh;
+        overflow-y: auto;
+        border-radius: 1.25rem;
+      }
+
+      /* Prevent button stacking issues */
+      .flex.flex-wrap {
+        flex-direction: column;
+      }
+    }
+
+    /* .studio-video removed (video replaced by static photo with CSS animation) */
+
+    .fine-border {
+      border-color: var(--border);
+    }
+
+    .mono {
+      font-feature-settings: "tnum";
+    }
+
+    /* Subtle elegant animation for hero photo (replaces video motion) */
+    .hero-studio {
+      animation: heroSlowZoom 22s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+      will-change: transform;
+    }
+
+    @keyframes heroSlowZoom {
+      from { transform: scale(1.065); }
+      to { transform: scale(1); }
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <!-- Navigation -->
+  <nav id="nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <div class="flex items-center gap-x-3">
+        <span class="heading-font text-[27px] tracking-[-1.8px] font-medium">UGOLEK</span>
+        <span class="text-[10px] tracking-[3px] text-[#666] mt-2 font-medium pl-0.5">ПИРСИНГ</span>
+      </div>
+
+      <div class="hidden md:flex items-center gap-x-8 text-sm">
+        <a href="#about" class="nav-link text-[#C8C8C8]">Обо мне</a>
+        <a href="#services" class="nav-link text-[#C8C8C8]">Услуги</a>
+        <a href="#works" class="nav-link text-[#C8C8C8]">Работы</a>
+        <a href="#studio" class="nav-link text-[#C8C8C8]">Студия</a>
+      </div>
+
+      <div class="flex items-center gap-x-3">
+        <button onclick="openBooking()"
+                class="hidden md:block px-7 py-2.5 text-xs premium-btn rounded-full">
+          ЗАПИСАТЬСЯ
+        </button>
+        
+        <button id="mobile-btn" class="md:hidden w-10 h-10 flex items-center justify-center text-[#C8C8C8]">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="relative min-h-[100dvh] flex items-center pt-16">
+    <div class="max-w-7xl mx-auto px-8 w-full">
+      <div class="grid md:grid-cols-2 gap-x-16 items-center">
+        <!-- Text -->
+        <div class="max-w-[520px] pt-8 pb-16 md:pb-0">
+          <div class="inline-flex items-center gap-x-2 px-5 py-1.5 rounded-full border border-[#222] text-[10px] tracking-[3px] text-[#666] mb-8">
+            <div class="w-1 h-1 bg-[#666] rounded-full"></div>
+            КАЛУГА • С 2019 ГОДА
+          </div>
+
+          <div class="flex flex-col">
+            <span class="heading-font text-[56px] sm:text-[68px] md:text-[82px] leading-[0.86] tracking-[-4.5px] sm:tracking-[-5px] md:tracking-[-5.2px] font-medium text-white">UGOLEK</span>
+            <span class="text-[40px] sm:text-[48px] md:text-[60px] tracking-[-1.8px] sm:tracking-[-2px] md:tracking-[-2.2px] text-[#C8C8C8] -mt-2 sm:-mt-3 md:-mt-4">ПИРСИНГ</span>
+          </div>
+
+          <p class="mt-6 max-w-[440px] text-[15.5px] leading-relaxed text-[#A8A8A8]">
+            Точность. Стерильность. Идеальное заживление.<br>
+            Профессиональный пирсинг в Калуге для тех, кто ценит качество.
+          </p>
+
+          <div class="mt-8 sm:mt-9 flex flex-col sm:flex-row gap-3 sm:gap-x-4">
+            <button onclick="openBooking()"
+                    class="premium-btn w-full sm:w-auto px-8 py-[15px] rounded-full text-center">
+              ЗАПИСАТЬСЯ НА КОНСУЛЬТАЦИЮ
+            </button>
+            <a href="#works" class="px-8 py-[15px] text-xs tracking-[2px] border border-[#333] hover:border-[#555] rounded-full flex items-center justify-center transition-colors text-center">
+              СМОТРЕТЬ РАБОТЫ
+            </a>
+          </div>
+
+          <div class="mt-12 text-[11px] tracking-[2px] text-[#555]">
+            УЛ. ПРОЛЕТАРСКАЯ, 53
+          </div>
+        </div>
+
+        <!-- Hero Visual: Dramatic studio photo -->
+        <div class="relative -mx-4 sm:-mx-2 md:mx-0 group mt-6 sm:mt-8 md:mt-0">
+          <div class="relative overflow-hidden rounded-3xl border border-[#1C1C1C] aspect-[4/3] sm:aspect-[16/9.5] md:aspect-[16/10.1] shadow-[0_30px_60px_-15px_rgb(0,0,0)] md:shadow-[0_60px_120px_-30px_rgb(0,0,0)]">
+            <img 
+              id="hero-img"
+              src="assets/studio-new.jpg" 
+              alt="Студия UGOLEK — профессиональный пирсинг в Калуге"
+              class="hero-studio absolute inset-0 w-full h-full object-cover"
+              style="object-position: 48% 46%">
+            <!-- Moody overlays for cinematic feel -->
+            <div class="absolute inset-0 bg-gradient-to-br from-[#050505]/70 via-transparent to-[#050505]/40"></div>
+            <div class="absolute inset-0 bg-[radial-gradient(#111_0.8px,transparent_1px)] bg-[length:5px_5px] opacity-40"></div>
+          </div>
+          <!-- Subtle floating label -->
+          <div class="absolute bottom-4 right-4 px-3 py-0.5 bg-[#050505]/80 border border-[#222] text-[9px] tracking-[1.5px] text-[#888] rounded-full hidden md:block">
+            ИНТЕРЬЕР СТУДИИ
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-y-2 text-[10px] tracking-[2.5px] text-[#444]">
+      <div>ПРОКРУТИТЕ ВНИЗ</div>
+      <div class="w-px h-7 bg-[#222]"></div>
+    </div>
+  </header>
+
+  <!-- About -->
+  <section id="about" class="max-w-6xl mx-auto px-5 sm:px-8 pt-16 sm:pt-20 pb-12 sm:pb-16">
+    <div class="grid md:grid-cols-12 gap-x-12 gap-y-10 items-start">
+      <div class="md:col-span-5 reveal">
+        <div class="text-[#777] text-xs tracking-[3px] mb-3">О МАСТЕРЕ</div>
+        <h2 class="section-title heading-font tracking-[-1.5px] leading-none">Даша.<br>Мастер пирсинга.</h2>
+      </div>
+
+      <div class="md:col-span-7 text-[15px] leading-relaxed text-[#B5B5B5] reveal">
+        <p>Более шести лет я занимаюсь только пирсингом. Работаю исключительно с имплантационным титаном ASTM F-136 и медицинским золотом 14–18 карат.</p>
+        <p class="mt-5">Для меня важно не просто сделать прокол. Важно, чтобы через год он выглядел безупречно, а заживление прошло максимально комфортно. Я не спешу. Каждый клиент получает максимум внимания, точную разметку и мою личную поддержку до полного заживления.</p>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="mt-14 pt-10 border-t border-[#222] grid grid-cols-2 md:grid-cols-4 gap-y-8 text-center">
+      <div class="reveal">
+        <div class="stat-number text-6xl text-white">1200+</div>
+        <div class="text-xs tracking-widest text-[#666] mt-2">ПРОКОЛОВ</div>
+      </div>
+      <div class="reveal">
+        <div class="stat-number text-6xl text-white">6+</div>
+        <div class="text-xs tracking-widest text-[#666] mt-2">ЛЕТ ОПЫТА</div>
+      </div>
+      <div class="reveal">
+        <div class="stat-number text-6xl text-white">98%</div>
+        <div class="text-xs tracking-widest text-[#666] mt-2">КЛИЕНТЫ ВОЗВРАЩАЮТСЯ</div>
+      </div>
+      <div class="reveal">
+        <div class="stat-number text-6xl text-white">100%</div>
+        <div class="text-xs tracking-widest text-[#666] mt-2">ИМПЛАНТАЦИОННЫЕ МАТЕРИАЛЫ</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="h-px bg-gradient-to-r from-transparent via-[#222] to-transparent max-w-6xl mx-auto"></div>
+
+  <!-- Services -->
+  <section id="services" class="max-w-6xl mx-auto px-5 sm:px-8 pt-12 sm:pt-16 pb-14 sm:pb-20">
+    <div class="mb-10">
+      <div class="text-[#777] text-xs tracking-[3px]">УСЛУГИ</div>
+      <h3 class="section-title heading-font tracking-[-1.2px] mt-2">Какие проколы я делаю</h3>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <!-- Мочка -->
+      <div class="service-card rounded-3xl p-7 reveal">
+        <div class="text-[#C8C8C8] text-xs tracking-[3px] mb-1">МОЧКА</div>
+        <div class="text-2xl tracking-[-0.5px] font-medium">Классический прокол</div>
+        <div class="mt-4 text-[#888] text-[13.5px] leading-relaxed">Быстрый, комфортный и универсальный. Идеальная база для любого стиля украшений. Заживление 4–8 недель.</div>
+      </div>
+
+      <!-- Хрящ уха -->
+      <div class="service-card rounded-3xl p-7 reveal">
+        <div class="text-[#C8C8C8] text-xs tracking-[3px] mb-1">ХРЯЩ УХА</div>
+        <div class="text-2xl tracking-[-0.5px] font-medium">Helix • Conch • Rook • Tragus</div>
+        <div class="mt-4 text-[#888] text-[13.5px] leading-relaxed">Требуют ювелирной точности. Правильный выбор украшения и угла — залог красивого и комфортного результата на годы.</div>
+      </div>
+
+      <!-- Нос -->
+      <div class="service-card rounded-3xl p-7 reveal">
+        <div class="text-[#C8C8C8] text-xs tracking-[3px] mb-1">НОС</div>
+        <div class="text-2xl tracking-[-0.5px] font-medium">Ноздря • Септум</div>
+        <div class="mt-4 text-[#888] text-[13.5px] leading-relaxed">Деликатная анатомия. Делаю с максимальной точностью, чтобы украшение сидело идеально и заживало быстро.</div>
+      </div>
+
+      <!-- Губа / Язык -->
+      <div class="service-card rounded-3xl p-7 reveal">
+        <div class="text-[#C8C8C8] text-xs tracking-[3px] mb-1">ГУБА / ЯЗЫК</div>
+        <div class="text-2xl tracking-[-0.5px] font-medium">Lip • Labret • Tongue</div>
+        <div class="mt-4 text-[#888] text-[13.5px] leading-relaxed">Особая ответственность. Учитываю мимику, речь и комфорт. Подбираю украшения, которые не будут мешать.</div>
+      </div>
+
+      <!-- Тело -->
+      <div class="service-card rounded-3xl p-7 reveal">
+        <div class="text-[#C8C8C8] text-xs tracking-[3px] mb-1">ТЕЛО</div>
+        <div class="text-2xl tracking-[-0.5px] font-medium">Пупок • Сосок • Поверхность</div>
+        <div class="mt-4 text-[#888] text-[13.5px] leading-relaxed">Сложные проколы с учётом анатомии и движения. Только проверенные методы и материалы высшего качества.</div>
+      </div>
+
+      <!-- Консультация -->
+      <div class="service-card rounded-3xl p-7 reveal">
+        <div class="text-[#C8C8C8] text-xs tracking-[3px] mb-1">КОНСУЛЬТАЦИЯ</div>
+        <div class="text-2xl tracking-[-0.5px] font-medium">Личная встреча</div>
+        <div class="mt-4 text-[#888] text-[13.5px] leading-relaxed">30–40 минут. Разбор анатомии, выбор материала и формы. Полная информация и ответы на вопросы. Бесплатно при записи.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Works -->
+  <section id="works" class="py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-8">
+      <div class="flex items-end justify-between mb-9">
+        <div>
+          <div class="text-[#666] text-xs tracking-[3.5px]">ПРИМЕРЫ РАБОТ</div>
+          <h3 class="section-title heading-font tracking-[-1.6px] mt-1">Реальные<br>результаты</h3>
+        </div>
+        <div class="hidden md:block max-w-[300px] text-sm text-[#888]">
+          Каждый прокол — результат точной разметки и понимания анатомии. Никаких случайностей.
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="gallery-grid">
+        <!-- Populated via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process" class="max-w-5xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
+    <div class="text-center mb-12">
+      <div class="text-[#777] text-xs tracking-[3px]">ПРОЦЕСС</div>
+      <h3 class="section-title heading-font tracking-[-1.2px] mt-2">Как проходит работа</h3>
+    </div>
+
+    <div class="max-w-3xl mx-auto space-y-9">
+      <div class="process-step reveal group">
+        <div class="process-number">01</div>
+        <div class="font-medium text-[17px] tracking-[-0.2px] group-hover:text-white transition-colors">Консультация и разметка</div>
+        <div class="mt-2.5 text-[#999] text-[14px] leading-relaxed max-w-[42ch]">Подробный разбор анатомии и пожеланий. Точная разметка. Подбор идеального украшения и материала именно под тебя.</div>
+      </div>
+
+      <div class="process-step reveal group">
+        <div class="process-number">02</div>
+        <div class="font-medium text-[17px] tracking-[-0.2px] group-hover:text-white transition-colors">Подготовка и стерилизация</div>
+        <div class="mt-2.5 text-[#999] text-[14px] leading-relaxed max-w-[42ch]">Полный протокол стерильности. Только одноразовые иглы и стерильные украшения из заводской упаковки. Никаких компромиссов.</div>
+      </div>
+
+      <div class="process-step reveal group">
+        <div class="process-number">03</div>
+        <div class="font-medium text-[17px] tracking-[-0.2px] group-hover:text-white transition-colors">Прокол</div>
+        <div class="mt-2.5 text-[#999] text-[14px] leading-relaxed max-w-[42ch]">Спокойная, точная работа. Клиенты часто говорят, что процедура была намного комфортнее, чем они себе представляли.</div>
+      </div>
+
+      <div class="process-step reveal group">
+        <div class="process-number">04</div>
+        <div class="font-medium text-[17px] tracking-[-0.2px] group-hover:text-white transition-colors">Поддержка на всём этапе</div>
+        <div class="mt-2.5 text-[#999] text-[14px] leading-relaxed max-w-[42ch]">Подробные инструкции + личный контакт со мной. Я на связи всё время заживления и помогаю при любом вопросе.</div>
+      </div>
+    </div>
+
+    <!-- Hands image -->
+    <div class="mt-14 max-w-[680px] mx-auto reveal">
+      <div class="rounded-3xl overflow-hidden border border-[#222]">
+        <img src="assets/procedure-hands.jpg" alt="Работа мастера" class="w-full">
+      </div>
+      <div class="text-center text-[10px] tracking-widest text-[#555] mt-3">СТЕРИЛЬНОСТЬ • ТОЧНОСТЬ • ВНИМАНИЕ К ДЕТАЛЯМ</div>
+    </div>
+  </section>
+
+  <!-- Studio -->
+  <section id="studio" class="py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-8">
+      <div class="grid md:grid-cols-12 gap-x-10 gap-y-10 items-center">
+        <div class="md:col-span-6 reveal">
+          <div class="text-[#777] text-xs tracking-[3px]">СТУДИЯ</div>
+          <h3 class="section-title heading-font tracking-[-1.4px] leading-none mt-3">Спокойное<br>и стерильное<br>пространство.</h3>
+          
+          <div class="mt-7 text-[#A5A5A5] max-w-md text-[14.5px] leading-relaxed">
+            Чистая, светлая студия в Калуге. Ничего лишнего. Всё необходимое для комфортной и безопасной работы.
+          </div>
+
+          <div class="mt-8 text-sm">
+            <div class="text-[#CFCFCF] tracking-wider text-xs mb-1">АДРЕС</div>
+            <div class="text-xl tracking-tight">Калуга, ул. Пролетарская, 53</div>
+            <div class="text-[#777] mt-1 text-xs">5 минут от центра • Парковка рядом</div>
+          </div>
+        </div>
+
+        <div class="md:col-span-6 reveal">
+          <img src="assets/studio-new.jpg" alt="Интерьер студии UGOLEK в Калуге" 
+               class="rounded-3xl w-full object-cover aspect-[16/10.4] border border-[#1F1F1F]">
+        </div>
+      </div>
+
+      <!-- Sterile setup + materials -->
+      <div class="mt-12 grid md:grid-cols-5 gap-4">
+        <div class="md:col-span-3 reveal">
+          <img src="assets/sterile-setup.jpg" alt="Стерильная подготовка" class="rounded-3xl w-full border border-[#222]">
+        </div>
+        <div class="md:col-span-2 bg-[#080808] rounded-3xl p-8 border border-[#222] flex flex-col justify-between reveal">
+          <div>
+            <div class="text-xs tracking-widest text-[#777]">МАТЕРИАЛЫ</div>
+            <div class="mt-5 text-2xl leading-none tracking-tight">Только имплантационные материалы</div>
+          </div>
+          <div class="mt-8 text-sm text-[#999]">
+            ASTM F-136 титан<br>
+            14k и 18k золото медицинского качества<br>
+            Одноразовые стерильные иглы
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA - Dramatic -->
+  <section class="max-w-5xl mx-auto px-5 sm:px-8 py-14 sm:py-20 text-center border-t border-[#111]">
+    <div class="max-w-2xl mx-auto">
+      <div class="uppercase tracking-[4px] text-xs text-[#666] mb-4">СЛЕДУЮЩИЙ ШАГ</div>
+      <h3 class="text-5xl md:text-[56px] leading-none tracking-[-2.4px] heading-font">Готовы к<br>идеальному проколу?</h3>
+      <p class="mt-5 text-[#999] max-w-md mx-auto">Консультация бесплатная. Мы подробно обсудим всё и подберём время, удобное именно для тебя.</p>
+      
+      <div class="mt-9 flex justify-center">
+        <button onclick="openBooking()" 
+                class="premium-btn px-14 py-[17px] rounded-full text-sm tracking-[3px] font-medium">
+          ЗАПИСАТЬСЯ НА КОНСУЛЬТАЦИЮ
+        </button>
+      </div>
+      
+      <div class="mt-6 text-xs text-[#555] tracking-widest">ИЛИ НАПИШИТЕ В TELEGRAM <span class="text-[#AAA]">@ugolek.dasha</span></div>
+    </div>
+  </section>
+
+  <footer class="border-t border-[#1F1F1F] py-8">
+    <div class="max-w-7xl mx-auto px-8 text-xs tracking-widest text-[#555] flex flex-col md:flex-row gap-y-2 md:items-center justify-between">
+      <div>© UGOLEK • Калуга, ул. Пролетарская, 53</div>
+      <div class="flex gap-x-6">
+        <a href="#" class="hover:text-[#CFCFCF]">Instagram</a>
+        <a href="#" class="hover:text-[#CFCFCF]">Telegram</a>
+        <a href="#" class="hover:text-[#CFCFCF]">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating CTA - Cool modern touch -->
+  <div id="floating-cta" class="hidden fixed bottom-6 right-6 z-[60]">
+    <button onclick="openBooking()"
+            class="premium-btn px-7 py-3.5 rounded-full text-xs tracking-[2.5px] shadow-xl bg-[#050505]/90 backdrop-blur">
+      ЗАПИСАТЬСЯ
+    </button>
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" onclick="closeLightbox()" class="hidden fixed inset-0 z-[70] bg-black/95 items-center justify-center p-5">
+    <div onclick="event.stopImmediatePropagation()" class="max-w-[1080px] w-full">
+      <button onclick="closeLightbox()" class="absolute top-6 right-6 md:top-8 md:right-8 text-[#999] hover:text-white">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6h12v12" />
+        </svg>
+      </button>
+      
+      <div class="flex flex-col lg:flex-row gap-8 lg:gap-14 items-start">
+        <div class="flex-1">
+          <img id="lightbox-img" class="w-full rounded-2xl border border-[#222]" alt="">
+        </div>
+        <div class="lg:w-80 pt-1">
+          <div id="lightbox-title" class="text-3xl heading-font tracking-tight"></div>
+          <div id="lightbox-meta" class="mt-2 text-xs tracking-[2px] text-[#CFCFCF]"></div>
+          <div id="lightbox-desc" class="mt-6 text-[#A8A8A8] leading-relaxed text-[14.5px]"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Modal -->
+  <div id="booking-modal" onclick="if (event.target.id==='booking-modal') closeBooking()" class="hidden fixed inset-0 z-[80] bg-black/90 items-center justify-center p-4">
+    <div onclick="event.stopImmediatePropagation()" class="modal w-full max-w-[440px] bg-[#080808] rounded-3xl border border-[#262626] overflow-hidden">
+      
+      <div id="booking-form-view">
+        <div class="px-8 pt-8 pb-6">
+          <div class="flex items-start justify-between">
+            <div>
+              <div class="text-xs tracking-[3px] text-[#777]">UGOLEK • КАЛУГА</div>
+              <div class="heading-font text-4xl tracking-[-1.5px] mt-1">Запись</div>
+            </div>
+            <button onclick="closeBooking()" class="text-[#888] hover:text-white p-1">✕</button>
+          </div>
+
+          <p class="mt-2 text-sm text-[#999]">Консультация бесплатная. Я свяжусь с вами в ближайшее время.</p>
+
+          <form id="booking-form" class="mt-7 space-y-5" onsubmit="submitBooking(event)">
+            <div>
+              <label class="text-xs tracking-widest text-[#666] block mb-1.5">ИМЯ</label>
+              <input id="name" required class="elegant-input w-full rounded-2xl px-5 py-3 text-sm" placeholder="Как вас зовут">
+            </div>
+
+            <div>
+              <label class="text-xs tracking-widest text-[#666] block mb-1.5">ТЕЛЕФОН</label>
+              <input id="phone" type="tel" required class="elegant-input w-full rounded-2xl px-5 py-3 text-sm" placeholder="+7">
+            </div>
+
+            <div>
+              <label class="text-xs tracking-widest text-[#666] block mb-1.5">КАКОЙ ПРОКОЛ ИНТЕРЕСУЕТ</label>
+              <select id="type" required class="elegant-input w-full rounded-2xl px-5 py-[13px] text-sm">
+                <option value="">Выберите...</option>
+                <option>Мочка уха</option>
+                <option>Хрящ уха (helix / conch / rook / tragus)</option>
+                <option>Нос (ноздря / септум)</option>
+                <option>Губа или язык</option>
+                <option>Пирсинг тела</option>
+                <option>Несколько проколов / консультация</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="text-xs tracking-widest text-[#666] block mb-1.5">УДОБНОЕ ВРЕМЯ</label>
+              <input id="date" class="elegant-input w-full rounded-2xl px-5 py-3 text-sm" placeholder="Например: 20 июня, после 16:00">
+            </div>
+
+            <div>
+              <label class="text-xs tracking-widest text-[#666] block mb-1.5">ДОПОЛНИТЕЛЬНО</label>
+              <textarea id="message" rows="2" class="elegant-input w-full rounded-3xl px-5 py-3 text-sm resize-y" placeholder="Есть вопросы или пожелания..."></textarea>
+            </div>
+
+            <button type="submit" class="w-full mt-2 py-[15px] rounded-2xl bg-white text-[#090909] text-xs tracking-[2.5px] font-medium">
+              ОТПРАВИТЬ ЗАЯВКУ
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Success state -->
+      <div id="booking-success" class="hidden px-8 py-14 text-center">
+        <div class="mx-auto w-14 h-14 rounded-full border border-[#CFCFCF] flex items-center justify-center mb-6">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-[#CFCFCF]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7" />
+          </svg>
+        </div>
+        <div class="text-3xl heading-font tracking-tight">Спасибо</div>
+        <p class="mt-3 text-[#A3A3A3] max-w-[260px] mx-auto">Заявка получена. Я свяжусь с вами в течение 2–3 часов, чтобы подтвердить время.</p>
+        <button onclick="closeBooking()" class="mt-9 text-xs tracking-widest border border-[#333] px-8 py-3 rounded-full hover:border-[#555]">ЗАКРЫТЬ</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Tailwind + custom vars
+    function initTailwind() {
+      // no additional config needed
+    }
+
+    // Nav behavior
+    function initNav() {
+      const nav = document.getElementById('nav');
+      window.addEventListener('scroll', () => {
+        nav.classList.toggle('nav-scrolled', window.scrollY > 40);
+      });
+
+      // Mobile menu - solid background, clean and readable
+      const btn = document.getElementById('mobile-btn');
+      btn.addEventListener('click', () => {
+        const menu = document.createElement('div');
+        menu.className = 'fixed inset-0 bg-[#050505] z-[90] p-6 flex flex-col';
+        menu.innerHTML = `
+          <div class="flex items-center justify-between mb-10">
+            <span class="heading-font text-2xl tracking-[-1.5px] text-white">UGOLEK</span>
+            <button class="text-4xl leading-none text-[#888] p-2 -mr-2 active:text-white">×</button>
+          </div>
+          <div class="flex-1 flex flex-col justify-center space-y-2 text-[17px]">
+            <a href="#about" class="py-4 px-2 text-[#E8E8E8] active:bg-[#111] active:text-white rounded-xl transition-colors">Обо мне</a>
+            <a href="#services" class="py-4 px-2 text-[#E8E8E8] active:bg-[#111] active:text-white rounded-xl transition-colors">Услуги</a>
+            <a href="#works" class="py-4 px-2 text-[#E8E8E8] active:bg-[#111] active:text-white rounded-xl transition-colors">Работы</a>
+            <a href="#studio" class="py-4 px-2 text-[#E8E8E8] active:bg-[#111] active:text-white rounded-xl transition-colors">Студия</a>
+          </div>
+          <div class="pt-4">
+            <button onclick="openBooking(); this.closest('.fixed').remove()" 
+                    class="w-full premium-btn py-[17px] rounded-2xl text-xs tracking-[2.5px]">
+              ЗАПИСАТЬСЯ НА КОНСУЛЬТАЦИЮ
+            </button>
+          </div>
+        `;
+        document.body.appendChild(menu);
+        
+        // Close handlers
+        const closeBtn = menu.querySelector('button');
+        if (closeBtn) closeBtn.onclick = () => menu.remove();
+        
+        menu.querySelectorAll('a').forEach(a => {
+          a.onclick = (e) => {
+            menu.remove();
+          };
+        });
+      });
+    }
+
+    // Smooth anchors
+    function initAnchors() {
+      document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+          const el = document.querySelector(a.getAttribute('href'));
+          if (el) {
+            e.preventDefault();
+            const y = el.getBoundingClientRect().top + window.scrollY - 75;
+            window.scrollTo({ top: y, behavior: 'smooth' });
+          }
+        });
+      });
+    }
+
+    // Scroll reveals
+    function initReveals() {
+      const items = document.querySelectorAll('.reveal');
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+      items.forEach(el => io.observe(el));
+    }
+
+    // Gallery data (faceless professional work)
+    const works = [
+      {
+        src: "assets/gallery-ear.jpg",
+        title: "Мочка + Helix",
+        meta: "Имплантационный титан • 2025",
+        desc: "Несколько проколов в мочке и хряще. Тонкие кольца и пуссет. Работа выполнена с точным соблюдением расстояний и углов."
+      },
+      {
+        src: "assets/piercing-ear-detail.jpg",
+        title: "Хрящ уха",
+        meta: "14k Gold + Titanium • 2025",
+        desc: "Профессиональный прокол хряща. Чёткая разметка и аккуратная постановка украшения. Заживление прошло без осложнений."
+      },
+      {
+        src: "assets/gallery-nose.jpg",
+        title: "Септум + Ноздря",
+        meta: "18k Rose Gold • 2024",
+        desc: "Два прокола в носу. Правильный выбор диаметра и толщины украшения под анатомию клиента."
+      },
+      {
+        src: "assets/piercing-conch-detail.jpg",
+        title: "Conch",
+        meta: "Титановый кликер • 2025",
+        desc: "Прокол конха. Использован тонкий титановый кликер. Отличное заживление и комфортное ношение."
+      },
+      {
+        src: "assets/gallery-rook.jpg",
+        title: "Rook + Conch",
+        meta: "Implant Titanium • 2024",
+        desc: "Сложная композиция в верхней части уха. Два прокола выполнены в один визит с идеальной симметрией."
+      },
+      {
+        src: "assets/gallery-lip.jpg",
+        title: "Губа",
+        meta: "18k White Gold • 2025",
+        desc: "Тонкий прокол губы. Минимальное украшение, которое выглядит естественно и не мешает."
+      }
+    ];
+
+    function renderGallery() {
+      const grid = document.getElementById('gallery-grid');
+      grid.innerHTML = '';
+
+      works.forEach((w, i) => {
+        const card = document.createElement('div');
+        card.className = 'work-card rounded-3xl overflow-hidden cursor-pointer border border-[#222]';
+        card.innerHTML = `
+          <div class="relative">
+            <img src="${w.src}" class="work-img w-full object-cover aspect-[16/10] sm:aspect-[4/3.15]" alt="${w.title}">
+          </div>
+          <div class="p-4 sm:p-5 pb-5 sm:pb-6">
+            <div class="text-[10px] sm:text-[11px] tracking-[1.5px] text-[#CFCFCF]">${w.meta}</div>
+            <div class="mt-1 text-[15px] sm:text-[15.5px] font-medium tracking-tight leading-tight">${w.title}</div>
+          </div>
+        `;
+        card.onclick = () => openLightbox(i);
+        grid.appendChild(card);
+      });
+    }
+
+    let currentWork = 0;
+
+    function openLightbox(index) {
+      currentWork = index;
+      const w = works[index];
+      document.getElementById('lightbox-img').src = w.src;
+      document.getElementById('lightbox-title').textContent = w.title;
+      document.getElementById('lightbox-meta').textContent = w.meta;
+      document.getElementById('lightbox-desc').textContent = w.desc;
+
+      const lb = document.getElementById('lightbox');
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById('lightbox');
+      lb.classList.remove('flex');
+      lb.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function initLightboxKeys() {
+      document.addEventListener('keydown', e => {
+        const lb = document.getElementById('lightbox');
+        if (!lb.classList.contains('flex')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowRight') openLightbox((currentWork + 1) % works.length);
+        if (e.key === 'ArrowLeft') openLightbox((currentWork - 1 + works.length) % works.length);
+      });
+    }
+
+    // Booking
+    function openBooking() {
+      const modal = document.getElementById('booking-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('booking-form-view').classList.remove('hidden');
+      document.getElementById('booking-success').classList.add('hidden');
+    }
+
+    function closeBooking() {
+      const modal = document.getElementById('booking-modal');
+      modal.classList.remove('flex');
+      modal.classList.add('hidden');
+      setTimeout(() => {
+        document.getElementById('booking-form').reset();
+      }, 300);
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      document.getElementById('booking-form-view').classList.add('hidden');
+      document.getElementById('booking-success').classList.remove('hidden');
+    }
+
+    // Cool mouse parallax on hero image
+    function initHeroParallax() {
+      if (window.innerWidth < 768) return; // disable on mobile
+      const container = document.querySelector('.group');
+      const img = document.getElementById('hero-img');
+      if (!container || !img) return;
+
+      container.addEventListener('mousemove', (e) => {
+        const rect = container.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width - 0.5) * 12;
+        const y = ((e.clientY - rect.top) / rect.height - 0.5) * 10;
+        img.style.transform = `translate(${x}px, ${y}px) scale(1.03)`;
+      });
+
+      container.addEventListener('mouseleave', () => {
+        img.style.transition = 'transform 0.8s cubic-bezier(0.23, 1, 0.32, 1)';
+        img.style.transform = 'translate(0, 0) scale(1)';
+        setTimeout(() => {
+          if (img) img.style.transition = '';
+        }, 800);
+      });
+    }
+
+    // Floating CTA appears on scroll
+    function initFloatingCTA() {
+      const cta = document.getElementById('floating-cta');
+      if (!cta) return;
+
+      let lastScroll = 0;
+      window.addEventListener('scroll', () => {
+        const scrollY = window.scrollY;
+        if (scrollY > 700 && scrollY > lastScroll) {
+          cta.classList.remove('hidden');
+          cta.classList.add('flex');
+        } else if (scrollY < 400) {
+          cta.classList.add('hidden');
+          cta.classList.remove('flex');
+        }
+        lastScroll = scrollY;
+      });
+    }
+
+    // Animated counters
+    function initCounters() {
+      const stats = document.querySelectorAll('.stat-number');
+      let done = false;
+
+      const io = new IntersectionObserver(entries => {
+        if (done) return;
+        if (entries[0].isIntersecting) {
+          done = true;
+          stats.forEach(stat => {
+            const raw = stat.textContent;
+            if (raw.includes('+')) {
+              animateNumber(stat, 0, parseInt(raw), 1500, '+');
+            } else if (raw.includes('%')) {
+              animateNumber(stat, 0, parseInt(raw), 1200, '%');
+            } else {
+              animateNumber(stat, 0, parseInt(raw), 1400);
+            }
+          });
+        }
+      }, { threshold: 0.7 });
+      
+      const about = document.getElementById('about');
+      if (about) io.observe(about);
+    }
+
+    function animateNumber(el, from, to, duration, suffix = '') {
+      const start = performance.now();
+      const step = (now) => {
+        const p = Math.min((now - start) / duration, 1);
+        const val = Math.floor(from + (to - from) * p);
+        el.textContent = val + suffix;
+        if (p < 1) requestAnimationFrame(step);
+        else el.textContent = to + suffix;
+      };
+      requestAnimationFrame(step);
+    }
+
+    function init() {
+      initTailwind();
+      initNav();
+      initAnchors();
+      initReveals();
+      renderGallery();
+      initLightboxKeys();
+      initCounters();
+      initHeroParallax();
+      initFloatingCTA();
+
+      // Close modals on ESC
+      document.addEventListener('keydown', e => {
+        if (e.key !== 'Escape') return;
+        const lb = document.getElementById('lightbox');
+        const bm = document.getElementById('booking-modal');
+        if (lb.classList.contains('flex')) closeLightbox();
+        else if (bm.classList.contains('flex')) closeBooking();
+      });
+
+      // Hero photo uses pure CSS animation (no additional JS needed)
+    }
+
+    window.onload = init;
+  </script>
+</body>
+</html>
